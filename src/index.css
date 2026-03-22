@@ -2,47 +2,238 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================
+   MOTOFRIENDSS — Wix Template 1824 Style
+   Colors: Red #C8102E · Black #1A1A1A · White #FFFFFF · Light grey #F5F5F5
+   Font: Montserrat (bold, uppercase titles)
+   ============================================ */
+
 @layer base {
   :root {
-    --color-wix-red: #DC2626; /* Red 600 */
-    --color-wix-black: #111827; /* Gray 900 */
-    --color-wix-light: #F9FAFB; /* Gray 50 */
-    --color-wix-white: #FFFFFF;
+    --red: #C8102E;
+    --red-dark: #A00D24;
+    --black: #1A1A1A;
+    --white: #FFFFFF;
+    --grey-light: #F5F5F5;
+    --grey-mid: #E0E0E0;
+    --grey-text: #666666;
   }
 
   html, body {
-    @apply bg-white text-gray-800 font-sora antialiased selection:bg-red-600 selection:text-white;
+    background-color: var(--white);
+    color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    max-width: 100vw;
   }
+
+  h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  ::selection { background: var(--red); color: white; }
+
+  img { max-width: 100%; height: auto; display: block; }
 }
 
-/* Lenis Recommended Styles */
-html.lenis, html.lenis body {
-  height: auto;
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+.anim-fade-up { animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+.anim-fade-up.d1 { animation-delay: 150ms; }
+.anim-fade-up.d2 { animation-delay: 300ms; }
+.anim-fade-up.d3 { animation-delay: 450ms; }
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ============================================
+   SHARED COMPONENTS
+   ============================================ */
+.btn-red {
+  display: inline-block;
+  background-color: var(--red);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 2.25rem;
+  border: 2px solid var(--red);
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn-red:hover {
+  background-color: var(--red-dark);
+  border-color: var(--red-dark);
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+.btn-outline {
+  display: inline-block;
+  background-color: transparent;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 2.25rem;
+  border: 2px solid white;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+.btn-outline:hover {
+  background-color: white;
+  color: var(--black);
 }
 
-.lenis.lenis-stopped {
-  overflow: hidden;
+.section-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  line-height: 1.1;
 }
 
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+.section-subtitle {
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  color: var(--red);
+  line-height: 1.65;
 }
 
-/* Utilities */
-.mask-edges {
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+/* WhatsApp float */
+.wa-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 100;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(37,211,102,0.5);
 }
 
-.mask-webhook { mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'); mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; }
-.mask-ai { mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>'); mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; }
-.mask-db { mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>'); mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; }
-.mask-msg { mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'); mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; }
+/* ============================================
+   RESPONSIVE — Motofriendss
+   ============================================ */
+
+/* All mobile (≤ 767px) */
+@media (max-width: 767px) {
+  /* Hero: full viewport height on mobile, text padding */
+  section[id="inicio"] {
+    height: 100svh !important;
+    min-height: 480px !important;
+  }
+
+  /* Hero buttons — stack vertically, centered */
+  section[id="inicio"] .anim-fade-up.d2 {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  section[id="inicio"] .anim-fade-up.d2 a {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+
+  /* About section — hide decorative border overflow on mobile */
+  section[id="nosotros"] div[style*="position: absolute"] {
+    display: none !important;
+  }
+
+  /* Reviews: allow horizontal scroll on cards */
+  section[id="opiniones"] > div > div {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Footer grid — one column */
+  footer > div:first-of-type {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Footer bottom bar — stack */
+  footer > div:last-of-type {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  /* WhatsApp float — smaller */
+  .wa-float { width: 48px; height: 48px; bottom: 1rem; right: 1rem; }
+
+  /* Ensure no horizontal scroll from any element */
+  section, div, nav, footer, header { max-width: 100vw; }
+}
+
+/* Small mobile only (≤ 480px) */
+@media (max-width: 480px) {
+  /* Red strip — keep gap between stacked items */
+  section[id="servicios"] > div > div > div {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding: 1.25rem 1.5rem !important;
+  }
+  section[id="servicios"] > div > div > div:last-child {
+    border-bottom: none !important;
+  }
+
+  /* Buttons full-width on tiny screens */
+  .btn-red, .btn-outline {
+    width: 100%;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Navbar: tighter brand text */
+  nav .flex.items-center p:first-child { font-size: 1rem !important; }
+}
+
+/* Large screens (≥ 1440px) — cap max content widths */
+@media (min-width: 1440px) {
+  .max-w-6xl { max-width: 1152px; }
+}

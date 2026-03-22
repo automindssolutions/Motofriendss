@@ -1,50 +1,42 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
-import { NavbarWix } from './components/taller/NavbarWix';
-import { HeroWix } from './components/taller/HeroWix';
-import { AboutWix } from './components/taller/AboutWix';
-import { ServicesWix } from './components/taller/ServicesWix';
-import { ReviewsWix } from './components/taller/ReviewsWix';
-import { ContactWix } from './components/taller/ContactWix';
-import { FooterWix } from './components/taller/FooterWix';
+import { NavbarMoto } from './components/motofriendss/NavbarMoto';
+import { HeroMoto } from './components/motofriendss/HeroMoto';
+import { RedStripMoto } from './components/motofriendss/RedStripMoto';
+import { AboutMoto } from './components/motofriendss/AboutMoto';
+import { ValuesMoto } from './components/motofriendss/ValuesMoto';
+import { ReviewsMoto } from './components/motofriendss/ReviewsMoto';
+import { ContactBarMoto } from './components/motofriendss/ContactBarMoto';
+import { FooterMoto } from './components/motofriendss/FooterMoto';
+import { WhatsAppMoto } from './components/motofriendss/WhatsAppMoto';
 
 function App() {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 2,
     });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
+    function raf(time: number) { lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
+    return () => lenis.destroy();
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sora selection:bg-red-600 selection:text-white pb-0">
-      <NavbarWix />
-      
-      <main className="overflow-hidden">
-        <HeroWix />
-        <AboutWix />
-        <ServicesWix />
-        <ReviewsWix />
-        <ContactWix />
+    <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+      <NavbarMoto />
+      <main>
+        <HeroMoto />
+        <RedStripMoto />
+        <AboutMoto />
+        <ValuesMoto />
+        <ReviewsMoto />
+        <ContactBarMoto />
       </main>
-
-      <FooterWix />
+      <FooterMoto />
+      <WhatsAppMoto />
     </div>
   );
 }

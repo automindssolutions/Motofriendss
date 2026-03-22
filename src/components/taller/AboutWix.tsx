@@ -63,7 +63,7 @@ export function AboutWix() {
           <div className="about-img flex-1 relative w-full">
             <div className="w-full bg-gray-200 aspect-square overflow-hidden shadow-2xl relative">
               <img 
-                src="/mechanic_working.png" 
+                src={`${import.meta.env.BASE_URL}mechanic_working.png`} 
                 alt="Mecánico trabajando" 
                 className="w-full h-full object-cover"
               />

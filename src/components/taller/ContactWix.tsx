@@ -72,7 +72,7 @@ export function ContactWix() {
         {/* Real Google Map Embed using dynamic generic URL */}
         <div className="contact-map flex-1 bg-gray-200 relative min-h-[400px]">
           <iframe 
-            src="https://maps.google.com/maps?q=Calle%20de%20la%20Coalici%C3%B3n,%20Villaverde,%20Madrid&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+            src="https://maps.google.com/maps?width=100%25&hl=es&q=Calle%20de%20la%20Coalici%C3%B3n,%20Villaverde,%20Madrid+(Talleres%20Losada)&t=&z=16&ie=UTF8&iwloc=B&output=embed" 
             width="100%" 
             height="100%" 
             style={{ border: 0, minHeight: '100%' }} 
