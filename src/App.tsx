@@ -25,7 +25,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+    <div className="min-h-screen bg-white text-gray-900 w-full overflow-x-hidden" style={{ fontFamily: 'Montserrat, sans-serif' }}>
       <NavbarMoto />
       <main>
         <HeroMoto />
